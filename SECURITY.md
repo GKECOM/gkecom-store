@@ -2,7 +2,7 @@
 
 ## Signaler une faille
 
-Merci de ne **pas** ouvrir de ticket public. Utilisez l’onglet **Security** du dépôt, puis **Report a vulnerability** (signalement privé GitHub).
+Merci de ne **pas** décrire la faille dans un ticket public. Utilisez l’onglet **Security** du dépôt, puis **Report a vulnerability** (signalement privé GitHub). Si ce bouton n’apparaît pas, ouvrez un ticket **sans aucun détail** pour demander un contact privé.
 
 ## Version suivie
 
