@@ -1,21 +1,15 @@
-# Security Policy
+# Sécurité
 
-## Supported Versions
+## Signaler une faille
 
-Use this section to tell people about which versions of your project are
-currently being supported with security updates.
+Merci de ne **pas** décrire la faille dans un ticket public. Utilisez l’onglet **Security** du dépôt, puis **Report a vulnerability** (signalement privé GitHub). Si ce bouton n’apparaît pas, ouvrez un ticket **sans aucun détail** pour demander un contact privé.
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 5.1.x   | :white_check_mark: |
-| 5.0.x   | :x:                |
-| 4.0.x   | :white_check_mark: |
-| < 4.0   | :x:                |
+## Version suivie
 
-## Reporting a Vulnerability
+Seule la branche `main` est maintenue.
 
-Use this section to tell people how to report a vulnerability.
+## Règles du dépôt
 
-Tell them where to go, how often they can expect to get an update on a
-reported vulnerability, what to expect if the vulnerability is accepted or
-declined, etc.
+- Ce dépôt est public : aucun mot de passe, jeton privé, jeton Admin Shopify ni donnée de client.
+- Les paiements et les prix sont gérés par Shopify, jamais par le code de ce site.
+- Aucun texte venant de l’extérieur n’est inséré en HTML.
