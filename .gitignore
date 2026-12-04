@@ -1,0 +1,12 @@
+# Secrets : ce dépôt est public
+.env
+.env.*
+*.pem
+*.key
+
+# Outils et système
+.vercel
+node_modules/
+*.zip
+.DS_Store
+Thumbs.db
