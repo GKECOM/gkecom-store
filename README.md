@@ -19,7 +19,7 @@ Vitrine statique (HTML, CSS, JavaScript, sans dépendances) reliée à Shopify p
 2. Passer les produits au statut **Actif** et publier les produits **et** les collections sur le canal de vente utilisé par le site.
 3. Chaque onglet du site affiche la collection de même identifiant : `printemps`, `ete`, `automne`, `hiver`, `saint-valentin`. Les 24 premiers produits sont affichés. L’onglet ouvert par défaut suit la date (Saint-Valentin du 15 janvier au 14 février).
 4. Si les produits n’apparaissent pas : créer un jeton **public** Storefront (canal *Headless*) et le coller dans `public/config.js`.
-5. Régler dans Shopify la livraison offerte dès 50 € (même valeur que `freeShippingFrom`).
+5. Régler dans Shopify la livraison offerte à partir du même montant que `freeShippingFrom` (70 € actuellement).
 
 Si le domaine de la boutique change, adapter aussi `connect-src` dans `vercel.json`.
 

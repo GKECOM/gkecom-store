@@ -6,5 +6,5 @@ window.GKECOM_CONFIG = {
   shop: "w4jtq0-w8.myshopify.com",
   storefrontToken: "",
   apiVersion: "2026-10",
-  freeShippingFrom: 50 // en euros ; doit correspondre au tarif réglé dans Shopify
+  freeShippingFrom: 70 // en euros ; doit correspondre au tarif réglé dans Shopify
 };

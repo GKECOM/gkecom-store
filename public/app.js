@@ -12,7 +12,7 @@
       skip: "Aller aux produits", cart: "Panier", cart_title: "Votre panier",
       s_printemps: "Printemps", s_ete: "Été", s_automne: "Automne", s_hiver: "Hiver", s_saint_valentin: "Saint-Valentin",
       hero_cta: "Voir la sélection",
-      p1_t: "Livraison offerte dès 50 €", p1_d: "En Belgique",
+      p1_t: "Livraison offerte dès {free}", p1_d: "En Belgique",
       p2_t: "14 jours pour changer d’avis", p2_d: "Droit de rétractation",
       p3_t: "Garantie légale de 2 ans", p3_d: "Sur les produits neufs",
       collection: "La sélection", loading: "Chargement de la sélection…",
@@ -37,7 +37,7 @@
       skip: "Naar de producten", cart: "Winkelmand", cart_title: "Je winkelmand",
       s_printemps: "Lente", s_ete: "Zomer", s_automne: "Herfst", s_hiver: "Winter", s_saint_valentin: "Valentijn",
       hero_cta: "Bekijk de selectie",
-      p1_t: "Gratis levering vanaf € 50", p1_d: "In België",
+      p1_t: "Gratis levering vanaf {free}", p1_d: "In België",
       p2_t: "14 dagen bedenktijd", p2_d: "Herroepingsrecht",
       p3_t: "2 jaar wettelijke garantie", p3_d: "Op nieuwe producten",
       collection: "De selectie", loading: "De selectie wordt geladen…",
@@ -92,6 +92,9 @@
   const state = { lang: initialLang(), season: "hiver", cart: null, busy: false };
   const catalog = new Map(); // "fr:hiver" -> { products } ou { error: true }
   const t = (key) => I18N[state.lang][key];
+  const freeFrom = () =>
+    new Intl.NumberFormat(state.lang === "nl" ? "nl-BE" : "fr-BE", { style: "currency", currency: "EUR", minimumFractionDigits: 0, maximumFractionDigits: 0 })
+      .format(CFG.freeShippingFrom);
   const money = (m) =>
     new Intl.NumberFormat(state.lang === "nl" ? "nl-BE" : "fr-BE", { style: "currency", currency: m.currencyCode })
       .format(Number(m.amount));
@@ -340,7 +343,7 @@
   /* ---------- Saison et langue ---------- */
   function applyTexts() {
     document.documentElement.lang = state.lang;
-    document.querySelectorAll("[data-i18n]").forEach((node) => { node.textContent = t(node.dataset.i18n); });
+    document.querySelectorAll("[data-i18n]").forEach((node) => { node.textContent = t(node.dataset.i18n).replace("{free}", freeFrom()); });
     document.querySelectorAll(".close").forEach((node) => { node.ariaLabel = t("close"); });
     document.querySelectorAll("[data-lang]").forEach((node) => {
       node.setAttribute("aria-pressed", String(node.dataset.lang === state.lang));
