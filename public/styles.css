@@ -1,3 +1,6 @@
+/* Police hébergée ici : aucune requête vers un service de polices tiers (licence : fonts/OFL.txt). */
+@font-face { font-family: "Montserrat"; src: url("fonts/montserrat.woff") format("woff"); font-weight: 400 800; font-display: swap; }
+
 :root {
   --bg: #000;
   --panel: #07090d;
@@ -10,7 +13,7 @@
   --accent-2: #7fd6ff;
   --glow: 0 0 18px color-mix(in srgb, var(--accent) 55%, transparent);
   --pad: clamp(1.1rem, 4.5vw, 4rem);
-  --serif: "Cormorant Garamond", Georgia, serif;
+  --serif: Georgia, "Times New Roman", serif;
   --sans: "Montserrat", system-ui, sans-serif;
 }
 html[data-season="printemps"] { --accent: #ff4fa8; --accent-2: #ff9ad0; }
@@ -137,8 +140,27 @@ progress::-moz-progress-bar { background: var(--accent); }
 .legal textarea { display: block; width: 100%; font: 0.85rem/1.5 var(--sans); color: var(--text); background: #0d1118; border: 1px solid var(--line); border-radius: 8px; padding: 0.75rem; margin-bottom: 1rem; }
 .legal form .button { justify-self: start; }
 .legal .button { color: #000; }
-.legal section { scroll-margin-top: 1rem; }
+.legal .button:disabled { color: var(--muted); }
+.legal { overflow-wrap: break-word; }
+.legal h1, .legal h2 { hyphens: auto; overflow-wrap: anywhere; }
 #result { margin-top: 1.5rem; }
+
+.price-note { color: var(--muted); font-size: 0.82rem; margin: -1.4rem 0 1.6rem; }
+.cart-legal { color: var(--muted); font-size: 0.76rem; line-height: 1.5; }
+footer button.link { font: inherit; color: inherit; }
+.legal h1 + h2, .legal h1 + p + h2 { margin-top: 1.5rem; }
+.legal .clause { border: 2px solid var(--text); border-radius: 6px; padding: 0.8rem; }
+.legal .trap { position: absolute; left: -999rem; }
+
+/* Bandeau de consentement : les trois boutons ont la même taille et le même style. */
+.consent { position: fixed; inset: auto 0 0 0; z-index: 30; max-height: 80vh; overflow-y: auto; background: var(--panel); border-top: 1px solid var(--accent); padding: 1.2rem var(--pad); display: grid; gap: 0.6rem; font-size: 0.85rem; }
+.consent h2 { font-size: 1.05rem; }
+.consent ul { padding-left: 1.2rem; color: var(--muted); }
+.consent-cat label { display: flex; align-items: center; gap: 0.5rem; }
+.consent-cat input { width: 1.2rem; height: 1.2rem; }
+.consent-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 0.6rem; }
+.consent-btn { border: 1px solid var(--text); border-radius: 999px; padding: 0.7rem 1rem; font-weight: 600; font-size: 0.85rem; color: var(--text); }
+.consent-btn:hover { background: var(--line); }
 
 @media (max-width: 30rem) {
   .logo { font-size: 1.1rem; }

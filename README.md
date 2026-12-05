@@ -2,14 +2,18 @@
 
 *Shop · Discover · Enjoy*
 
-Vitrine statique (HTML, CSS, JavaScript, sans dépendances) reliée à Shopify par l’API Storefront. Français et néerlandais. Un univers par saison, plus la Saint-Valentin. Le paiement a lieu sur la page sécurisée de Shopify.
+Vitrine statique (HTML, CSS, JavaScript, sans dépendances, plus une fonction serveur pour la rétractation) reliée à Shopify par l’API Storefront. Français et néerlandais. Un univers par saison, plus la Saint-Valentin. Le paiement a lieu sur la page sécurisée de Shopify.
 
 ## Fichiers
 
 | Fichier | Rôle |
 | --- | --- |
 | `public/index.html`, `app.js` | Boutique : produits, panier, saisons, langues |
-| `public/legal.html`, `legal.js` | Mentions légales, confidentialité, CGV, rétractation |
+| `public/mentions-legales.html`, `cgv.html`, `confidentialite.html`, `cookies.html`, `retractation.html` | Pages légales (FR et NL) |
+| `public/legal.js` | Informations de l’entreprise (`INFO`) et langue des pages légales |
+| `public/retractation.js`, `api/retractation.js` | Rétractation en ligne avec accusé de réception |
+| `public/consent.js` | Consentement aux outils d’audience et de publicité |
+| `public/fonts/` | Police Montserrat hébergée sur le site (licence OFL) |
 | `public/config.js` | Réglages (boutique, jeton public facultatif, seuil de livraison offerte) |
 | `vercel.json` | Publication sur Vercel et en-têtes de sécurité |
 
@@ -25,10 +29,32 @@ Si le domaine de la boutique change, adapter aussi `connect-src` dans `vercel.js
 
 ## Avant d’ouvrir les ventes
 
-- [ ] Remplir `INFO` dans `public/legal.js` et faire relire les textes.
-- [ ] Mettre en place une fonction de rétractation en ligne complète, avec accusé de réception : le formulaire actuel prépare seulement un e-mail.
+- [ ] Remplir `INFO` dans `public/legal.js` (le dépôt est public : uniquement des informations destinées à la publication) et faire relire les textes, en français et en néerlandais.
+- [ ] Activer l’envoi des e-mails de rétractation (ci-dessous), puis faire un essai réel.
+- [ ] Ajouter la notice harmonisée sur la garantie légale (règlement d’exécution (UE) 2025/1960), à partir du fichier officiel.
+- [ ] Indiquer dans chaque description de produit le fabricant (nom, adresses postale et électronique), les avertissements et les éventuelles exceptions à la rétractation.
+- [ ] Mettre les mêmes conditions et politiques dans Shopify (la page de paiement renvoie vers celles de Shopify).
 - [ ] Traduire les produits en néerlandais dans Shopify.
 - [ ] Tester une commande de bout en bout, sur ordinateur et sur téléphone.
+
+## Rétractation en ligne
+
+La page envoie la déclaration à `api/retractation.js`, qui l’envoie à la boutique puis envoie un accusé de réception au client, avec la date et l’heure. L’envoi passe par [Brevo](https://www.brevo.com) (aucune dépendance à installer).
+
+1. Créer un compte Brevo, valider l’adresse d’expédition et créer une clé API.
+2. Dans Vercel, ajouter les variables `BREVO_API_KEY`, `MAIL_FROM` (adresse validée) et `MAIL_TO` (boîte qui reçoit les demandes), puis redéployer.
+3. Ajouter dans le pare-feu Vercel une limite de fréquence sur `/api/retractation` : le formulaire est public et envoie un e-mail à l’adresse saisie.
+4. Conserver les e-mails reçus : ils servent de preuve.
+
+Tant que ce n’est pas fait, la page dit clairement que rien n’est envoyé et propose l’envoi par e-mail. Ce repli **ne suffit pas** pour ouvrir les ventes.
+
+## Outils d’audience et de publicité
+
+Aucun n’est actif. Les déclarer dans `trackers` (`public/config.js`) : un bandeau apparaît alors, et rien n’est chargé avant l’accord. Ensuite : autoriser leurs domaines dans la `Content-Security-Policy` de `vercel.json`, mettre à jour les pages Cookies et Confidentialité, et tester. L’accord donné ici n’est pas transmis à la page de paiement Shopify : le réglage de confidentialité de Shopify s’y applique séparément.
+
+## Abonnements
+
+La vitrine ne vend pas encore d’abonnement. Le jour venu : adapter le panier, remplir les champs `abo_…` et passer `ABONNEMENTS` à `true` dans `public/legal.js` pour afficher les clauses.
 
 ## Essayer en local
 
@@ -38,7 +64,7 @@ python3 -m http.server 8000 --directory public
 
 ## Publier
 
-Importer le dépôt dans Vercel. Il n’y a pas de commande de build : le dossier `public` est servi tel quel.
+Importer le dépôt dans Vercel. Il n’y a pas de commande de build : le dossier `public` est servi tel quel et `api/` devient une fonction serveur. L’offre gratuite « Hobby » de Vercel est réservée à un usage non commercial : une boutique demande une offre payante.
 
 ## Règles
 

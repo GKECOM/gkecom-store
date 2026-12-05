@@ -10,9 +10,6 @@
   <meta property="og:title" content="GKECOM — Shop · Discover · Enjoy">
   <meta property="og:description" content="Des idées utiles et des cadeaux pour chaque saison. Livraison en Belgique.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Montserrat:wght@400;500;600;800&display=swap">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -50,12 +47,13 @@
 
     <ul class="promises">
       <li><strong data-i18n="p1_t">Livraison offerte dès 70 €</strong><span data-i18n="p1_d">En Belgique</span></li>
-      <li><strong data-i18n="p2_t">14 jours pour changer d’avis</strong><span data-i18n="p2_d">Droit de rétractation</span></li>
-      <li><strong data-i18n="p3_t">Garantie légale de 2 ans</strong><span data-i18n="p3_d">Sur les produits neufs</span></li>
+      <li><strong data-i18n="p2_t">14 jours pour changer d’avis</strong><span data-i18n="p2_d">Votre droit légal</span></li>
+      <li><strong data-i18n="p3_t">Garantie légale de 2 ans</strong><span data-i18n="p3_d">Votre droit légal</span></li>
     </ul>
 
     <section class="collection" id="collection" tabindex="-1">
       <h2 id="collection-title">La sélection</h2>
+      <p class="price-note" data-i18n="price_note">Prix en euros, taxes comprises, hors frais de livraison.</p>
       <div id="grid" class="grid" aria-live="polite"></div>
       <noscript><p class="note">Activez JavaScript pour afficher la boutique.</p></noscript>
     </section>
@@ -64,11 +62,13 @@
   <footer>
     <p class="logo small">GKE<span>COM</span></p>
     <ul>
-      <li><a href="legal.html#mentions" data-i18n="f_mentions">Mentions légales</a></li>
-      <li><a href="legal.html#cgv" data-i18n="f_cgv">Conditions de vente</a></li>
-      <li><a href="legal.html#confidentialite" data-i18n="f_privacy">Confidentialité</a></li>
-      <li><a href="legal.html#retractation" data-i18n="f_withdraw">Se rétracter d’une commande</a></li>
+      <li><a href="mentions-legales.html" data-i18n="f_mentions">Mentions légales</a></li>
+      <li><a href="cgv.html" data-i18n="f_cgv">Conditions de vente</a></li>
+      <li><a href="confidentialite.html" data-i18n="f_privacy">Confidentialité</a></li>
+      <li><a href="cookies.html" data-i18n="f_cookies">Cookies</a></li>
+      <li><a href="retractation.html" data-i18n="f_withdraw">Renoncer au contrat ici</a></li>
       <li><a href="https://www.instagram.com/gkecom.2026/" rel="noopener noreferrer">Instagram @gkecom.2026</a></li>
+      <li><button type="button" class="link" data-manage-cookies data-i18n="f_manage" hidden>Gérer mes cookies</button></li>
     </ul>
     <p class="copy">© <span id="year">2026</span> GKECOM</p>
   </footer>
@@ -83,6 +83,12 @@
     <ul id="lines"></ul>
     <div class="total"><span data-i18n="subtotal">Sous-total</span><span id="total">0,00 €</span></div>
     <a class="button full" id="checkout" aria-disabled="true" data-i18n="checkout">Passer la commande</a>
+    <p class="cart-legal">
+      <span data-i18n="cart_legal">Frais de livraison affichés avant le paiement. Livraison en Belgique uniquement.</span>
+      <a href="cgv.html" data-i18n="f_cgv">Conditions de vente</a> ·
+      <a href="retractation.html" data-i18n="f_withdraw">Renoncer au contrat ici</a> ·
+      <a href="confidentialite.html" data-i18n="f_privacy">Confidentialité</a>
+    </p>
   </dialog>
 
   <dialog id="quick" class="quick" aria-labelledby="quick-title">
@@ -106,5 +112,6 @@
 
   <script src="config.js"></script>
   <script src="app.js"></script>
+  <script src="consent.js"></script>
 </body>
 </html>

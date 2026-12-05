@@ -1,50 +1,89 @@
-// Pages légales : langue, informations de l'entreprise, formulaire de rétractation.
+// Pages légales : langue et informations de l'entreprise (communes à toutes les pages).
 (() => {
   "use strict";
 
-  // À REMPLIR avant l'ouverture des ventes (informations publiques exigées par la loi).
-  // Tant qu'un champ est vide, il apparaît en surbrillance sur la page.
+  // À REMPLIR avant l'ouverture des ventes. Ce dépôt est public : n'écrire ici que
+  // des informations destinées à être publiées sur le site.
+  // Tant qu'un champ est vide, il apparaît en surbrillance « À COMPLÉTER » sur la page.
+  // Un champ { fr, nl } se remplit dans les deux langues.
   const INFO = {
-    societe: "",          // nom de l'entreprise
-    forme_juridique: "",  // ex. indépendant, SRL
-    adresse: "",
+    exploitant: "",       // prénom et nom de la personne (indépendant en personne physique)
+    societe: "",          // nom commercial
+    forme_juridique: { fr: "", nl: "" }, // ex. "entreprise en personne physique" / "eenmanszaak"
+    adresse: "",          // adresse géographique d'établissement
     bce: "",              // numéro d'entreprise
-    tva: "",
-    email: "",
+    tva: "",              // numéro de TVA
+    email: "",            // adresse de contact publiée, qui reçoit aussi les demandes
     telephone: "",
-    responsable: "",
     hebergeur: "Vercel Inc.",
+
+    moyens_paiement: "",  // ex. "Bancontact, Visa, Mastercard via Shopify Payments"
     transporteur: "",
-    delai_livraison: { fr: "", nl: "" },  // ex. "5 jours ouvrables" / "5 werkdagen"
-    frais_livraison: { fr: "", nl: "" },
-    frais_de_retour: { fr: "", nl: "" },  // à charge du client ou du vendeur
-    date_maj: ""
+    fournisseur: { fr: "", nl: "" },     // nom et pays de l'expéditeur tiers, ou "aucun" / "geen"
+    delai_livraison: { fr: "", nl: "" }, // ex. "5 jours ouvrables" / "5 werkdagen"
+    // Tarifs relevés dans les réglages de livraison Shopify : à modifier ici s'ils changent.
+    frais_livraison: {
+      fr: "standard 7 €, offerte dès 70 € d’achat ; express 11 €",
+      nl: "standaard € 7, gratis vanaf € 70 aankoop; express € 11"
+    },
+    frais_de_retour: { fr: "", nl: "" }, // à charge du client (indiquer le coût si possible) ou du vendeur
+
+    messagerie: "",       // fournisseur de votre boîte e-mail
+    duree_journaux: { fr: "", nl: "" },  // durée des journaux chez l'hébergeur
+    duree_sav: { fr: "", nl: "" },       // proposition : "3 ans après la clôture de la demande"
+    duree_compte: { fr: "", nl: "" },    // proposition : "3 ans" sans activité
+
+    // Utilisés seulement si abonnements = true.
+    abo_periodicite: { fr: "", nl: "" },
+    abo_duree_minimale: { fr: "", nl: "" },
+    abo_preavis: { fr: "", nl: "" },
+    abo_reconduction: { fr: "", nl: "" },
+
+    date_maj: { fr: "", nl: "" }
+  };
+
+  // Passer à true quand des abonnements sont réellement proposés à la vente.
+  const ABONNEMENTS = false;
+
+  const LABELS = {
+    fr: {
+      exploitant: "prénom et nom", societe: "nom commercial", forme_juridique: "forme juridique", adresse: "adresse",
+      bce: "numéro BCE", tva: "numéro de TVA", email: "e-mail de contact", telephone: "téléphone",
+      hebergeur: "hébergeur", moyens_paiement: "moyens de paiement", transporteur: "transporteur",
+      fournisseur: "fournisseur expéditeur", delai_livraison: "délai de livraison", frais_livraison: "frais de livraison",
+      frais_de_retour: "qui paie le retour", messagerie: "fournisseur de messagerie", duree_journaux: "durée des journaux",
+      duree_sav: "durée de conservation", duree_compte: "durée d’inactivité", abo_periodicite: "périodicité et prix",
+      abo_duree_minimale: "durée minimale", abo_preavis: "préavis", abo_reconduction: "reconduction", date_maj: "date"
+    },
+    nl: {
+      exploitant: "voornaam en naam", societe: "handelsnaam", forme_juridique: "rechtsvorm", adresse: "adres",
+      bce: "KBO-nummer", tva: "btw-nummer", email: "contact-e-mail", telephone: "telefoon",
+      hebergeur: "hostingprovider", moyens_paiement: "betaalmiddelen", transporteur: "vervoerder",
+      fournisseur: "verzendende leverancier", delai_livraison: "levertermijn", frais_livraison: "leveringskosten",
+      frais_de_retour: "wie betaalt de retour", messagerie: "e-maildienst", duree_journaux: "bewaartermijn logbestanden",
+      duree_sav: "bewaartermijn", duree_compte: "periode van inactiviteit", abo_periodicite: "frequentie en prijs",
+      abo_duree_minimale: "minimale looptijd", abo_preavis: "opzegtermijn", abo_reconduction: "verlenging", date_maj: "datum"
+    }
   };
 
   const I18N = {
     fr: {
-      title: "Informations légales — GKECOM", back: "Retour à la boutique",
-      name: "Nom", mail: "E-mail utilisé pour la commande", order: "Numéro de commande",
-      items: "Produits concernés (si pas toute la commande)", received: "Date de réception (si déjà reçue)",
-      prepare: "Préparer ma rétractation", send: "Ouvrir ma messagerie", todo: "à compléter",
+      back: "Retour à la boutique", f_mentions: "Mentions légales", f_cgv: "Conditions de vente",
+      f_privacy: "Confidentialité", f_cookies: "Cookies", f_withdraw: "Renoncer au contrat ici",
+      f_manage: "Gérer mes cookies", todo: "À COMPLÉTER",
       draft: "Version provisoire : {n} information(s) à compléter et à faire relire avant publication.",
-      ready: "Votre message est prêt. Envoyez-le depuis votre messagerie, ou copiez-le.",
-      noMail: "L’adresse e-mail du service client n’est pas encore publiée. Copiez ce message.",
-      subject: "Rétractation — commande {order}",
-      body: "Bonjour,\n\nJe vous notifie ma rétractation du contrat de vente suivant.\n\nCommande n° : {order}\nProduits concernés : {items}\nReçue le : {received}\nNom : {name}\nE-mail de la commande : {mail}\nDate : {today}\n\nMerci de confirmer la réception de cette rétractation.",
-      all: "toute la commande", notYet: "pas encore reçue"
+      name: "Nom", mail: "E-mail où recevoir l’accusé de réception", order: "Numéro de commande",
+      items: "Produits concernés (laisser vide pour toute la commande)", received: "Date de réception (facultatif)",
+      confirm: "Confirmer la rétractation", send: "Ouvrir ma messagerie"
     },
     nl: {
-      title: "Wettelijke informatie — GKECOM", back: "Terug naar de winkel",
-      name: "Naam", mail: "E-mailadres van de bestelling", order: "Bestelnummer",
-      items: "Betrokken producten (indien niet de hele bestelling)", received: "Ontvangstdatum (indien al ontvangen)",
-      prepare: "Mijn herroeping opstellen", send: "Mijn mailbox openen", todo: "in te vullen",
+      back: "Terug naar de winkel", f_mentions: "Wettelijke vermeldingen", f_cgv: "Verkoopvoorwaarden",
+      f_privacy: "Privacy", f_cookies: "Cookies", f_withdraw: "Hier de overeenkomst herroepen",
+      f_manage: "Mijn cookies beheren", todo: "IN TE VULLEN",
       draft: "Voorlopige versie: {n} gegeven(s) in te vullen en na te laten kijken vóór publicatie.",
-      ready: "Uw bericht is klaar. Verstuur het vanuit uw mailbox of kopieer het.",
-      noMail: "Het e-mailadres van de klantendienst is nog niet gepubliceerd. Kopieer dit bericht.",
-      subject: "Herroeping — bestelling {order}",
-      body: "Hallo,\n\nIk deel u mee dat ik de volgende verkoopovereenkomst herroep.\n\nBestelnummer: {order}\nBetrokken producten: {items}\nOntvangen op: {received}\nNaam: {name}\nE-mailadres van de bestelling: {mail}\nDatum: {today}\n\nGelieve de ontvangst van deze herroeping te bevestigen.",
-      all: "de hele bestelling", notYet: "nog niet ontvangen"
+      name: "Naam", mail: "E-mailadres voor de ontvangstbevestiging", order: "Bestelnummer",
+      items: "Betrokken producten (leeg laten voor de hele bestelling)", received: "Ontvangstdatum (optioneel)",
+      confirm: "Herroeping bevestigen", send: "Mijn mailbox openen"
     }
   };
 
@@ -55,57 +94,41 @@
   const wanted = new URLSearchParams(location.search).get("lang") || storage.get() || navigator.language || "fr";
   let lang = wanted.toLowerCase().startsWith("nl") ? "nl" : "fr";
 
-  const fill = (text, values) => text.replace(/\{(\w+)\}/g, (_, key) => values[key] ?? "");
-  const form = document.getElementById("withdraw");
+  const valueOf = (key, language) => (typeof INFO[key] === "object" ? INFO[key][language] : INFO[key]);
 
   function render() {
     const words = I18N[lang];
     document.documentElement.lang = lang;
-    document.title = words.title;
+    document.title = document.body.dataset[lang === "nl" ? "titleNl" : "titleFr"];
     document.querySelectorAll("main div[lang]").forEach((block) => { block.hidden = block.lang !== lang; });
     document.querySelectorAll("[data-i18n]").forEach((node) => { node.textContent = words[node.dataset.i18n]; });
     document.querySelectorAll("[data-lang]").forEach((button) => {
       button.setAttribute("aria-pressed", String(button.dataset.lang === lang));
     });
+    document.querySelectorAll("[data-subscriptions]").forEach((node) => { node.hidden = !ABONNEMENTS; });
 
     const missing = new Set();
     document.querySelectorAll("[data-f]").forEach((node) => {
+      if (!ABONNEMENTS && node.closest("[data-subscriptions]")) return;
       const key = node.dataset.f;
-      const blockLang = node.closest("[lang]").lang;
-      const value = typeof INFO[key] === "object" ? INFO[key][blockLang] : INFO[key];
+      const blockLang = node.closest("div[lang]").lang;
+      const value = valueOf(key, blockLang);
       if (value) {
         node.textContent = value;
         return;
       }
       missing.add(key);
       const mark = document.createElement("mark");
-      mark.textContent = `[${key.replaceAll("_", " ")} : ${I18N[blockLang].todo}]`;
+      mark.textContent = `[${I18N[blockLang].todo} : ${LABELS[blockLang][key]}]`;
       node.replaceChildren(mark);
     });
     const draft = document.getElementById("draft");
     draft.hidden = !missing.size;
-    draft.textContent = fill(words.draft, { n: missing.size });
-    document.getElementById("result").hidden = true;
+    draft.textContent = words.draft.replace("{n}", missing.size);
+    document.dispatchEvent(new CustomEvent("gkecom:lang", { detail: lang }));
   }
 
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const words = I18N[lang];
-    const data = Object.fromEntries(new FormData(form));
-    data.items = data.items || words.all;
-    data.received = data.received || words.notYet;
-    data.today = new Date().toLocaleDateString(lang === "nl" ? "nl-BE" : "fr-BE");
-    const body = fill(words.body, data);
-    const send = document.getElementById("send");
-
-    document.getElementById("message").value = body;
-    document.getElementById("result-note").textContent = INFO.email ? words.ready : words.noMail;
-    send.hidden = !INFO.email;
-    if (INFO.email) {
-      send.href = `mailto:${INFO.email}?subject=${encodeURIComponent(fill(words.subject, data))}&body=${encodeURIComponent(body)}`;
-    }
-    document.getElementById("result").hidden = false;
-  });
+  window.GKECOM_LEGAL = { email: INFO.email, lang: () => lang };
 
   document.querySelectorAll("[data-lang]").forEach((button) => {
     button.addEventListener("click", () => {
