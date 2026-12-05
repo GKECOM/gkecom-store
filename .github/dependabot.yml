@@ -1,0 +1,8 @@
+# Propose chaque mois la mise à jour des outils de test (actions GitHub), avec correctifs de sécurité.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 2

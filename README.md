@@ -14,6 +14,8 @@ Vitrine statique (HTML, CSS, JavaScript, sans dépendances, plus une fonction se
 | `public/retractation.js`, `api/retractation.js` | Rétractation en ligne avec accusé de réception |
 | `public/consent.js` | Consentement aux outils d’audience et de publicité |
 | `public/fonts/` | Police Montserrat hébergée sur le site (licence OFL) |
+| `public/.well-known/security.txt` | Contact pour signaler une faille (à renouveler chaque année) |
+| `tests/` | Tests dans Chrome, lancés aussi par GitHub à chaque modification |
 | `public/config.js` | Réglages (boutique, jeton public facultatif, seuil de livraison offerte) |
 | `vercel.json` | Publication sur Vercel et en-têtes de sécurité |
 
@@ -36,6 +38,7 @@ Si le domaine de la boutique change, adapter aussi `connect-src` dans `vercel.js
 - [ ] Mettre les mêmes conditions et politiques dans Shopify (la page de paiement renvoie vers celles de Shopify).
 - [ ] Traduire les produits en néerlandais dans Shopify.
 - [ ] Tester une commande de bout en bout, sur ordinateur et sur téléphone.
+- [ ] Faire les réglages de sécurité des comptes listés dans `SECURITY.md`.
 
 ## Rétractation en ligne
 
@@ -61,6 +64,14 @@ La vitrine ne vend pas encore d’abonnement. Le jour venu : adapter le panier, 
 ```sh
 python3 -m http.server 8000 --directory public
 ```
+
+## Tester
+
+```sh
+python3 tests/test.py
+```
+
+Les tests ouvrent chaque page dans Chrome (français, néerlandais, téléphone, ordinateur) et vérifient les liens légaux, l’absence de requête vers un tiers, les en-têtes de sécurité, la rétractation et le consentement. Shopify et les e-mails sont simulés. GitHub les relance à chaque modification (onglet **Actions**) : ne fusionnez pas une modification marquée d’une croix rouge.
 
 ## Publier
 

@@ -11,7 +11,9 @@ window.GKECOM_CONFIG = {
   // Outils de mesure d'audience ou de publicité. Vide = aucun bandeau, rien n'est chargé.
   // Ne jamais coller leur code dans les pages HTML : les déclarer ici pour qu'ils
   // ne démarrent qu'après accord. Puis autoriser leurs domaines dans vercel.json
-  // et mettre à jour les pages Cookies et Confidentialité. Exemple :
+  // (Content-Security-Policy) et mettre à jour les pages Cookies et Confidentialité.
+  // Si l'outil modifie la page d'une manière bloquée par « Trusted Types » (erreur
+  // dans la console), demander l'avis d'un développeur avant d'assouplir la CSP. Exemple :
   // {
   //   id: "mesure", category: "analytics",        // "analytics" ou "ads"
   //   name: "Nom de l'outil", provider: "Société qui le fournit",

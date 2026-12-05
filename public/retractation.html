@@ -29,7 +29,7 @@
 
 <p>U kunt gedurende 14 dagen vanaf de ontvangst herroepen, zonder opgave van reden. Een account is niet nodig. Vul de velden in en bevestig: u ontvangt per e-mail een ontvangstbevestiging met datum en uur.</p>
     </div>
-    <form id="withdraw" novalidate>
+    <form id="withdraw" method="post" novalidate hidden>
       <label><span data-i18n="name">Nom</span><input name="name" required maxlength="100" autocomplete="name"></label>
       <label><span data-i18n="mail">E-mail où recevoir l’accusé de réception</span><input name="mail" type="email" required maxlength="254" autocomplete="email"></label>
       <label><span data-i18n="order">Numéro de commande</span><input name="order" required maxlength="40"></label>

@@ -50,13 +50,38 @@
     try { localStorage.setItem(KEY, JSON.stringify(memory)); } catch { /* stockage bloqué */ }
   }
 
+  // La CSP n'accepte comme adresse de script que celles passées par cette règle,
+  // et la règle n'accepte que les scripts déclarés dans config.js.
+  const declared = new Set(trackers.flatMap((t) => t.scripts || []));
+  let policy = null;
+  function scriptUrl(src) {
+    if (!declared.has(src)) throw new TypeError("Script non déclaré dans config.js");
+    if (!window.trustedTypes) return src;
+    policy ||= window.trustedTypes.createPolicy("gkecom-consent", {
+      createScriptURL: (url) => {
+        if (!declared.has(url)) throw new TypeError("Script non déclaré dans config.js");
+        return url;
+      }
+    });
+    return policy.createScriptURL(src);
+  }
+
   const loaded = new Set();
   function load(choices) {
     for (const tracker of trackers) {
       if (!choices[tracker.category] || loaded.has(tracker.id)) continue;
       loaded.add(tracker.id);
       try { tracker.start?.(); } catch (error) { console.error(error); }
-      for (const src of tracker.scripts || []) document.head.append(el("script", { src, async: true }));
+      for (const src of tracker.scripts || []) {
+        const script = document.createElement("script");
+        script.async = true;
+        try {
+          script.src = scriptUrl(src);
+          document.head.append(script);
+        } catch (error) {
+          console.error(error);
+        }
+      }
     }
   }
 
